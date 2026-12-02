@@ -21,6 +21,13 @@ class Conversions(unittest.TestCase):
     def test_weight_round_trip(self):
         self.assertAlmostEqual(units.lb_to_kg(units.kg_to_lb(72.5)), 72.5)
 
+    def test_length(self):
+        self.assertAlmostEqual(units.inches_to_cm(1), 2.54)
+        self.assertAlmostEqual(units.cm_to_inches(2.54), 1)
+
+    def test_length_round_trip(self):
+        self.assertAlmostEqual(units.cm_to_inches(units.inches_to_cm(13.37)), 13.37)
+
 
 class CommandLine(unittest.TestCase):
     def run_cli(self, *args):
@@ -35,6 +42,13 @@ class CommandLine(unittest.TestCase):
         self.assertEqual((res.returncode, res.stdout.strip()), (0, "2.2046"))
         res = self.run_cli("lb-to-kg", "2.20462262185")
         self.assertEqual((res.returncode, res.stdout.strip()), (0, "1.0000"))
+
+    def test_converts_length(self):
+        res = self.run_cli("in-to-cm", "1")
+        self.assertEqual((res.returncode, res.stdout.strip()), (0, "2.5400"))
+        res = self.run_cli("cm-to-in", "2.54")
+        self.assertEqual((res.returncode, res.stdout.strip()), (0, "1.0000"))
+        self.assertEqual(self.run_cli("in-to-cm", "long").returncode, 2)
 
     def test_rejects_unknown_conversion_and_bad_number(self):
         self.assertEqual(self.run_cli("parsecs", "1").returncode, 2)

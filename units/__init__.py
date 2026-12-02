@@ -2,6 +2,7 @@
 
 KM_PER_MILE = 1.609344
 LB_PER_KG = 2.20462262185
+CM_PER_INCH = 2.54
 
 
 def km_to_miles(km):
@@ -26,3 +27,11 @@ def kg_to_lb(kg):
 
 def lb_to_kg(lb):
     return lb / LB_PER_KG
+
+
+def inches_to_cm(inches):
+    return inches * CM_PER_INCH
+
+
+def cm_to_inches(cm):
+    return cm / CM_PER_INCH
