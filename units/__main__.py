@@ -20,8 +20,12 @@ CONVERSIONS = {
 
 
 def main(argv):
-    if len(argv) != 2 or argv[0] not in CONVERSIONS:
+    if len(argv) != 2:
         print(__doc__.strip(), file=sys.stderr)
+        return 2
+    if argv[0] not in CONVERSIONS:
+        print(f"unknown conversion: {argv[0]}", file=sys.stderr)
+        print(f"valid conversions: {', '.join(sorted(CONVERSIONS))}", file=sys.stderr)
         return 2
     try:
         value = float(argv[1])

@@ -3,6 +3,7 @@ import sys
 import unittest
 
 import units
+from units.__main__ import CONVERSIONS
 
 
 class Conversions(unittest.TestCase):
@@ -53,6 +54,13 @@ class CommandLine(unittest.TestCase):
     def test_rejects_unknown_conversion_and_bad_number(self):
         self.assertEqual(self.run_cli("parsecs", "1").returncode, 2)
         self.assertEqual(self.run_cli("c-to-f", "hot").returncode, 2)
+
+    def test_unknown_conversion_lists_valid_ones_sorted(self):
+        res = self.run_cli("furlongs", "1")
+        self.assertEqual(res.returncode, 2)
+        self.assertEqual(res.stdout, "")
+        self.assertIn("furlongs", res.stderr)
+        self.assertIn(", ".join(sorted(CONVERSIONS)), res.stderr)
 
     def test_rejects_non_finite_numbers(self):
         cases = [
