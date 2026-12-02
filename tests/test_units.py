@@ -58,6 +58,7 @@ class CommandLine(unittest.TestCase):
         cases = [
             ("c-to-f", "nan"), ("km-to-miles", "inf"), ("km-to-miles", "-inf"),
             ("f-to-c", "NaN"), ("kg-to-lb", "INF"), ("lb-to-kg", "-Inf"),
+            ("in-to-cm", "infinity"), ("cm-to-in", "+inf"), ("c-to-f", "1e999"),
         ]
         for conversion, value in cases:
             with self.subTest(conversion=conversion, value=value):
