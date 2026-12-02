@@ -62,6 +62,15 @@ class CommandLine(unittest.TestCase):
         self.assertIn("furlongs", res.stderr)
         self.assertIn(", ".join(sorted(CONVERSIONS)), res.stderr)
 
+    def test_unknown_conversion_second_line_lists_every_key(self):
+        res = self.run_cli("furlongs", "1")
+        self.assertEqual(res.returncode, 2)
+        line = res.stderr.splitlines()[1]
+        self.assertTrue(line.startswith("valid: "))
+        for name in CONVERSIONS:
+            with self.subTest(name=name):
+                self.assertIn(name, line.removeprefix("valid: ").split(", "))
+
     def test_rejects_non_finite_numbers(self):
         cases = [
             ("c-to-f", "nan"), ("km-to-miles", "inf"), ("km-to-miles", "-inf"),

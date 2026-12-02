@@ -25,7 +25,7 @@ def main(argv):
         return 2
     if argv[0] not in CONVERSIONS:
         print(f"unknown conversion: {argv[0]}", file=sys.stderr)
-        print(f"valid conversions: {', '.join(sorted(CONVERSIONS))}", file=sys.stderr)
+        print(f"valid: {', '.join(sorted(CONVERSIONS))}", file=sys.stderr)
         return 2
     try:
         value = float(argv[1])
