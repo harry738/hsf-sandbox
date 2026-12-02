@@ -1,0 +1,31 @@
+"""Usage: python -m units <conversion> <value>
+
+Conversions: km-to-miles, miles-to-km, c-to-f, f-to-c
+"""
+import sys
+
+import units
+
+CONVERSIONS = {
+    "km-to-miles": units.km_to_miles,
+    "miles-to-km": units.miles_to_km,
+    "c-to-f": units.celsius_to_fahrenheit,
+    "f-to-c": units.fahrenheit_to_celsius,
+}
+
+
+def main(argv):
+    if len(argv) != 2 or argv[0] not in CONVERSIONS:
+        print(__doc__.strip(), file=sys.stderr)
+        return 2
+    try:
+        value = float(argv[1])
+    except ValueError:
+        print(f"not a number: {argv[1]}", file=sys.stderr)
+        return 2
+    print(f"{CONVERSIONS[argv[0]](value):.4f}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

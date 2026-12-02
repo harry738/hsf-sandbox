@@ -1,0 +1,32 @@
+import subprocess
+import sys
+import unittest
+
+import units
+
+
+class Conversions(unittest.TestCase):
+    def test_distance_round_trip(self):
+        self.assertAlmostEqual(units.miles_to_km(units.km_to_miles(42.195)), 42.195)
+        self.assertAlmostEqual(units.miles_to_km(1), 1.609344)
+
+    def test_temperature(self):
+        self.assertEqual(units.celsius_to_fahrenheit(100), 212)
+        self.assertEqual(units.fahrenheit_to_celsius(32), 0)
+
+
+class CommandLine(unittest.TestCase):
+    def run_cli(self, *args):
+        return subprocess.run([sys.executable, "-m", "units", *args], capture_output=True, text=True)
+
+    def test_converts(self):
+        res = self.run_cli("c-to-f", "100")
+        self.assertEqual((res.returncode, res.stdout.strip()), (0, "212.0000"))
+
+    def test_rejects_unknown_conversion_and_bad_number(self):
+        self.assertEqual(self.run_cli("parsecs", "1").returncode, 2)
+        self.assertEqual(self.run_cli("c-to-f", "hot").returncode, 2)
+
+
+if __name__ == "__main__":
+    unittest.main()
