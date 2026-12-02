@@ -1,6 +1,6 @@
 """Usage: python -m units <conversion> <value>
 
-Conversions: km-to-miles, miles-to-km, c-to-f, f-to-c, kg-to-lb, lb-to-kg
+Conversions: km-to-miles, miles-to-km, c-to-f, f-to-c, kg-to-lb, lb-to-kg, in-to-cm, cm-to-in
 """
 import sys
 
@@ -13,6 +13,8 @@ CONVERSIONS = {
     "f-to-c": units.fahrenheit_to_celsius,
     "kg-to-lb": units.kg_to_lb,
     "lb-to-kg": units.lb_to_kg,
+    "in-to-cm": units.inches_to_cm,
+    "cm-to-in": units.cm_to_inches,
 }
 
 
