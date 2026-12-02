@@ -1,6 +1,7 @@
 """Small unit conversions, standard library only."""
 
 KM_PER_MILE = 1.609344
+LB_PER_KG = 2.20462262185
 
 
 def km_to_miles(km):
@@ -17,3 +18,11 @@ def celsius_to_fahrenheit(c):
 
 def fahrenheit_to_celsius(f):
     return (f - 32) * 5 / 9
+
+
+def kg_to_lb(kg):
+    return kg * LB_PER_KG
+
+
+def lb_to_kg(lb):
+    return lb / LB_PER_KG

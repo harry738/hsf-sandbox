@@ -14,6 +14,13 @@ class Conversions(unittest.TestCase):
         self.assertEqual(units.celsius_to_fahrenheit(100), 212)
         self.assertEqual(units.fahrenheit_to_celsius(32), 0)
 
+    def test_weight(self):
+        self.assertAlmostEqual(units.kg_to_lb(1), 2.20462262185)
+        self.assertAlmostEqual(units.lb_to_kg(2.20462262185), 1)
+
+    def test_weight_round_trip(self):
+        self.assertAlmostEqual(units.lb_to_kg(units.kg_to_lb(72.5)), 72.5)
+
 
 class CommandLine(unittest.TestCase):
     def run_cli(self, *args):
@@ -22,6 +29,12 @@ class CommandLine(unittest.TestCase):
     def test_converts(self):
         res = self.run_cli("c-to-f", "100")
         self.assertEqual((res.returncode, res.stdout.strip()), (0, "212.0000"))
+
+    def test_converts_weight(self):
+        res = self.run_cli("kg-to-lb", "1")
+        self.assertEqual((res.returncode, res.stdout.strip()), (0, "2.2046"))
+        res = self.run_cli("lb-to-kg", "2.20462262185")
+        self.assertEqual((res.returncode, res.stdout.strip()), (0, "1.0000"))
 
     def test_rejects_unknown_conversion_and_bad_number(self):
         self.assertEqual(self.run_cli("parsecs", "1").returncode, 2)
