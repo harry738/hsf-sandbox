@@ -2,6 +2,7 @@
 
 Conversions: km-to-miles, miles-to-km, c-to-f, f-to-c, kg-to-lb, lb-to-kg
 """
+import math
 import sys
 
 import units
@@ -24,6 +25,9 @@ def main(argv):
         value = float(argv[1])
     except ValueError:
         print(f"not a number: {argv[1]}", file=sys.stderr)
+        return 2
+    if not math.isfinite(value):
+        print(f"not a finite number: {argv[1]}", file=sys.stderr)
         return 2
     print(f"{CONVERSIONS[argv[0]](value):.4f}")
     return 0

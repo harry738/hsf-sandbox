@@ -40,6 +40,18 @@ class CommandLine(unittest.TestCase):
         self.assertEqual(self.run_cli("parsecs", "1").returncode, 2)
         self.assertEqual(self.run_cli("c-to-f", "hot").returncode, 2)
 
+    def test_rejects_non_finite_numbers(self):
+        cases = [
+            ("c-to-f", "nan"), ("km-to-miles", "inf"), ("km-to-miles", "-inf"),
+            ("f-to-c", "NaN"), ("kg-to-lb", "INF"), ("lb-to-kg", "-Inf"),
+        ]
+        for conversion, value in cases:
+            with self.subTest(conversion=conversion, value=value):
+                res = self.run_cli(conversion, value)
+                self.assertEqual(res.returncode, 2)
+                self.assertEqual(res.stderr.strip(), f"not a finite number: {value}")
+                self.assertEqual(res.stdout, "")
+
 
 if __name__ == "__main__":
     unittest.main()
