@@ -43,6 +43,13 @@ class Conversions(unittest.TestCase):
     def test_speed_round_trip(self):
         self.assertAlmostEqual(units.kmh_to_mph(units.mph_to_kmh(55.5)), 55.5)
 
+    def test_area(self):
+        self.assertAlmostEqual(units.sqft_to_sqm(1), 0.09290304)
+        self.assertAlmostEqual(units.sqm_to_sqft(0.09290304), 1)
+
+    def test_area_round_trip(self):
+        self.assertAlmostEqual(units.sqm_to_sqft(units.sqft_to_sqm(250.5)), 250.5)
+
 
 class CommandLine(unittest.TestCase):
     def run_cli(self, *args):
@@ -77,6 +84,12 @@ class CommandLine(unittest.TestCase):
         res = self.run_cli("kmh-to-mph", "1.609344")
         self.assertEqual((res.returncode, res.stdout.strip()), (0, "1.0000"))
 
+    def test_converts_area(self):
+        res = self.run_cli("sqft-to-sqm", "100")
+        self.assertEqual((res.returncode, res.stdout.strip()), (0, "9.2903"))
+        res = self.run_cli("sqm-to-sqft", "0.09290304")
+        self.assertEqual((res.returncode, res.stdout.strip()), (0, "1.0000"))
+
     def test_rejects_unknown_conversion_and_bad_number(self):
         self.assertEqual(self.run_cli("parsecs", "1").returncode, 2)
         self.assertEqual(self.run_cli("c-to-f", "hot").returncode, 2)
@@ -104,6 +117,7 @@ class CommandLine(unittest.TestCase):
             ("in-to-cm", "infinity"), ("cm-to-in", "+inf"), ("c-to-f", "1e999"),
             ("l-to-gal", "nan"), ("gal-to-l", "inf"), ("gal-to-l", "-inf"),
             ("mph-to-kmh", "nan"), ("kmh-to-mph", "inf"),
+            ("sqft-to-sqm", "inf"), ("sqm-to-sqft", "nan"),
         ]
         for conversion, value in cases:
             with self.subTest(conversion=conversion, value=value):

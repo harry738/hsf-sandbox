@@ -1,6 +1,6 @@
 """Usage: python -m units <conversion> <value>
 
-Conversions: km-to-miles, miles-to-km, c-to-f, f-to-c, kg-to-lb, lb-to-kg, in-to-cm, cm-to-in, l-to-gal, gal-to-l, mph-to-kmh, kmh-to-mph
+Conversions: km-to-miles, miles-to-km, c-to-f, f-to-c, kg-to-lb, lb-to-kg, in-to-cm, cm-to-in, l-to-gal, gal-to-l, mph-to-kmh, kmh-to-mph, sqft-to-sqm, sqm-to-sqft
 """
 import math
 import sys
@@ -20,6 +20,8 @@ CONVERSIONS = {
     "gal-to-l": units.gallons_to_litres,
     "mph-to-kmh": units.mph_to_kmh,
     "kmh-to-mph": units.kmh_to_mph,
+    "sqft-to-sqm": units.sqft_to_sqm,
+    "sqm-to-sqft": units.sqm_to_sqft,
 }
 
 
