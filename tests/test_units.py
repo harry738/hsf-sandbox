@@ -28,6 +28,48 @@ class Conversions(unittest.TestCase):
     def test_length_round_trip(self):
         self.assertAlmostEqual(units.cm_to_inches(units.inches_to_cm(13.37)), 13.37)
 
+    def test_stones(self):
+        self.assertEqual(units.stones_to_lb(3), 42)
+        self.assertAlmostEqual(units.lb_to_stones(42), 3)
+
+    def test_stones_round_trip(self):
+        self.assertAlmostEqual(units.lb_to_stones(units.stones_to_lb(11.3)), 11.3)
+
+    def test_fluid_ounces(self):
+        self.assertAlmostEqual(units.floz_to_ml(1), 29.5735295625)
+        self.assertAlmostEqual(units.ml_to_floz(29.5735295625), 1)
+
+    def test_fluid_ounces_round_trip(self):
+        self.assertAlmostEqual(units.ml_to_floz(units.floz_to_ml(16.9)), 16.9)
+
+    def test_psi_kpa(self):
+        self.assertAlmostEqual(units.psi_to_kpa(1), 6.894757293168)
+        self.assertAlmostEqual(units.kpa_to_psi(6.894757293168), 1)
+
+    def test_psi_kpa_round_trip(self):
+        self.assertAlmostEqual(units.kpa_to_psi(units.psi_to_kpa(32.5)), 32.5)
+
+    def test_bar_psi(self):
+        self.assertAlmostEqual(units.bar_to_psi(1), 14.503773773)
+        self.assertAlmostEqual(units.psi_to_bar(14.503773773), 1)
+
+    def test_bar_psi_round_trip(self):
+        self.assertAlmostEqual(units.psi_to_bar(units.bar_to_psi(2.2)), 2.2)
+
+    def test_energy(self):
+        self.assertAlmostEqual(units.kcal_to_kj(1), 4.184)
+        self.assertAlmostEqual(units.kj_to_kcal(4.184), 1)
+
+    def test_energy_round_trip(self):
+        self.assertAlmostEqual(units.kj_to_kcal(units.kcal_to_kj(2000)), 2000)
+
+    def test_kwh_mj(self):
+        self.assertAlmostEqual(units.kwh_to_mj(1), 3.6)
+        self.assertAlmostEqual(units.mj_to_kwh(3.6), 1)
+
+    def test_kwh_mj_round_trip(self):
+        self.assertAlmostEqual(units.mj_to_kwh(units.kwh_to_mj(7.4)), 7.4)
+
 
 class CommandLine(unittest.TestCase):
     def run_cli(self, *args):
@@ -50,6 +92,20 @@ class CommandLine(unittest.TestCase):
         self.assertEqual((res.returncode, res.stdout.strip()), (0, "1.0000"))
         self.assertEqual(self.run_cli("in-to-cm", "long").returncode, 2)
 
+    def test_converts_new_units(self):
+        cases = [
+            ("st-to-lb", "3", "42.0000"), ("lb-to-st", "42", "3.0000"),
+            ("floz-to-ml", "1", "29.5735"), ("ml-to-floz", "29.5735295625", "1.0000"),
+            ("psi-to-kpa", "1", "6.8948"), ("kpa-to-psi", "6.894757293168", "1.0000"),
+            ("bar-to-psi", "1", "14.5038"), ("psi-to-bar", "14.503773773", "1.0000"),
+            ("kcal-to-kj", "1", "4.1840"), ("kj-to-kcal", "4.184", "1.0000"),
+            ("kwh-to-mj", "1", "3.6000"), ("mj-to-kwh", "3.6", "1.0000"),
+        ]
+        for conversion, value, expected in cases:
+            with self.subTest(conversion=conversion, value=value):
+                res = self.run_cli(conversion, value)
+                self.assertEqual((res.returncode, res.stdout.strip()), (0, expected))
+
     def test_rejects_unknown_conversion_and_bad_number(self):
         self.assertEqual(self.run_cli("parsecs", "1").returncode, 2)
         self.assertEqual(self.run_cli("c-to-f", "hot").returncode, 2)
@@ -59,6 +115,10 @@ class CommandLine(unittest.TestCase):
             ("c-to-f", "nan"), ("km-to-miles", "inf"), ("km-to-miles", "-inf"),
             ("f-to-c", "NaN"), ("kg-to-lb", "INF"), ("lb-to-kg", "-Inf"),
             ("in-to-cm", "infinity"), ("cm-to-in", "+inf"), ("c-to-f", "1e999"),
+            ("st-to-lb", "nan"), ("lb-to-st", "inf"), ("floz-to-ml", "-inf"),
+            ("ml-to-floz", "1e999"), ("psi-to-kpa", "NaN"), ("kpa-to-psi", "INF"),
+            ("bar-to-psi", "-Inf"), ("psi-to-bar", "infinity"), ("kcal-to-kj", "+inf"),
+            ("kj-to-kcal", "1e999"), ("kwh-to-mj", "nan"), ("mj-to-kwh", "inf"),
         ]
         for conversion, value in cases:
             with self.subTest(conversion=conversion, value=value):
