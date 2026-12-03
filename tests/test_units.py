@@ -36,6 +36,13 @@ class Conversions(unittest.TestCase):
     def test_volume_round_trip(self):
         self.assertAlmostEqual(units.gallons_to_litres(units.litres_to_gallons(19.5)), 19.5)
 
+    def test_speed(self):
+        self.assertAlmostEqual(units.mph_to_kmh(1), 1.609344)
+        self.assertAlmostEqual(units.kmh_to_mph(1.609344), 1)
+
+    def test_speed_round_trip(self):
+        self.assertAlmostEqual(units.kmh_to_mph(units.mph_to_kmh(55.5)), 55.5)
+
 
 class CommandLine(unittest.TestCase):
     def run_cli(self, *args):
@@ -64,6 +71,12 @@ class CommandLine(unittest.TestCase):
         res = self.run_cli("gal-to-l", "1")
         self.assertEqual((res.returncode, res.stdout.strip()), (0, "3.7854"))
 
+    def test_converts_speed(self):
+        res = self.run_cli("mph-to-kmh", "60")
+        self.assertEqual((res.returncode, res.stdout.strip()), (0, "96.5606"))
+        res = self.run_cli("kmh-to-mph", "1.609344")
+        self.assertEqual((res.returncode, res.stdout.strip()), (0, "1.0000"))
+
     def test_rejects_unknown_conversion_and_bad_number(self):
         self.assertEqual(self.run_cli("parsecs", "1").returncode, 2)
         self.assertEqual(self.run_cli("c-to-f", "hot").returncode, 2)
@@ -90,6 +103,7 @@ class CommandLine(unittest.TestCase):
             ("f-to-c", "NaN"), ("kg-to-lb", "INF"), ("lb-to-kg", "-Inf"),
             ("in-to-cm", "infinity"), ("cm-to-in", "+inf"), ("c-to-f", "1e999"),
             ("l-to-gal", "nan"), ("gal-to-l", "inf"), ("gal-to-l", "-inf"),
+            ("mph-to-kmh", "nan"), ("kmh-to-mph", "inf"),
         ]
         for conversion, value in cases:
             with self.subTest(conversion=conversion, value=value):

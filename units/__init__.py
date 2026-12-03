@@ -44,3 +44,11 @@ def gallons_to_litres(gallons):
 
 def litres_to_gallons(litres):
     return litres / LITRES_PER_GALLON
+
+
+def mph_to_kmh(mph):
+    return mph * KM_PER_MILE
+
+
+def kmh_to_mph(kmh):
+    return kmh / KM_PER_MILE
