@@ -35,3 +35,11 @@ def inches_to_cm(inches):
 
 def cm_to_inches(cm):
     return cm / CM_PER_INCH
+
+
+def mph_to_kmh(mph):
+    return mph * KM_PER_MILE
+
+
+def kmh_to_mph(kmh):
+    return kmh / KM_PER_MILE

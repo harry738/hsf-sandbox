@@ -1,6 +1,6 @@
 """Usage: python -m units <conversion> <value>
 
-Conversions: km-to-miles, miles-to-km, c-to-f, f-to-c, kg-to-lb, lb-to-kg, in-to-cm, cm-to-in
+Conversions: km-to-miles, miles-to-km, c-to-f, f-to-c, kg-to-lb, lb-to-kg, in-to-cm, cm-to-in, mph-to-kmh, kmh-to-mph
 """
 import math
 import sys
@@ -16,6 +16,8 @@ CONVERSIONS = {
     "lb-to-kg": units.lb_to_kg,
     "in-to-cm": units.inches_to_cm,
     "cm-to-in": units.cm_to_inches,
+    "mph-to-kmh": units.mph_to_kmh,
+    "kmh-to-mph": units.kmh_to_mph,
 }
 
 
