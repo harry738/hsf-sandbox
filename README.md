@@ -19,6 +19,12 @@ bash checks.sh                  # the tests CI and the factory's gate run
 | `lb-to-kg` | pounds to kilograms | 1 kg = 2.20462262185 lb |
 | `in-to-cm` | inches to centimetres | 1 in = 2.54 cm |
 | `cm-to-in` | centimetres to inches | 1 in = 2.54 cm |
+| `l-to-gal` | litres to US gallons | 1 US gal = 3.785411784 l |
+| `gal-to-l` | US gallons to litres | 1 US gal = 3.785411784 l |
+| `mph-to-kmh` | miles per hour to kilometres per hour | 1 mph = 1.609344 km/h |
+| `kmh-to-mph` | kilometres per hour to miles per hour | 1 mph = 1.609344 km/h |
+| `sqft-to-sqm` | square feet to square metres | 1 sq ft = 0.09290304 m² |
+| `sqm-to-sqft` | square metres to square feet | 1 sq ft = 0.09290304 m² |
 | `st-to-lb` | stones to pounds | 1 st = 14 lb |
 | `lb-to-st` | pounds to stones | 1 st = 14 lb |
 | `floz-to-ml` | US fluid ounces to millilitres | 1 US fl oz = 29.5735295625 ml |
