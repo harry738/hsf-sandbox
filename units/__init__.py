@@ -3,6 +3,7 @@
 KM_PER_MILE = 1.609344
 LB_PER_KG = 2.20462262185
 CM_PER_INCH = 2.54
+LITRES_PER_GALLON = 3.785411784
 
 
 def km_to_miles(km):
@@ -35,6 +36,14 @@ def inches_to_cm(inches):
 
 def cm_to_inches(cm):
     return cm / CM_PER_INCH
+
+
+def gallons_to_litres(gallons):
+    return gallons * LITRES_PER_GALLON
+
+
+def litres_to_gallons(litres):
+    return litres / LITRES_PER_GALLON
 
 
 def mph_to_kmh(mph):
